@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Play, Pause, SkipBack, SkipForward, Volume2, Music, Disc, Activity } from 'lucide-react';
+import { Play, Pause, SkipBack, SkipForward, Volume2, Music, Disc, Activity, Radio } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface Track {
@@ -14,31 +14,35 @@ interface Track {
 const TRACKS: Track[] = [
   {
     id: 1,
-    title: "NEURAL_DRIFT",
-    artist: "CORE_DUMP",
+    title: "THE_GRID",
+    artist: "DAFT_PUNK",
     url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-    cover: "https://picsum.photos/seed/glitch1/400/400",
-    color: "glitch-cyan"
+    cover: "https://picsum.photos/seed/tron1/400/400",
+    color: "tron-blue"
   },
   {
     id: 2,
-    title: "DATA_BLEED",
-    artist: "NULL_POINTER",
+    title: "LIGHT_CYCLE",
+    artist: "MORODER_BOT",
     url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
-    cover: "https://picsum.photos/seed/glitch2/400/400",
-    color: "glitch-magenta"
+    cover: "https://picsum.photos/seed/tron2/400/400",
+    color: "tron-orange"
   },
   {
     id: 3,
-    title: "STATIC_VOID",
-    artist: "STACK_OVERFLOW",
+    title: "RECOGNIZER",
+    artist: "WENDY_SYNTH",
     url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-    cover: "https://picsum.photos/seed/glitch3/400/400",
-    color: "glitch-green"
+    cover: "https://picsum.photos/seed/tron3/400/400",
+    color: "tron-red"
   }
 ];
 
-export default function MusicPlayer() {
+interface MusicPlayerProps {
+  forcePlay?: number;
+}
+
+export default function MusicPlayer({ forcePlay }: MusicPlayerProps) {
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -46,6 +50,12 @@ export default function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
   
   const currentTrack = TRACKS[currentTrackIndex];
+
+  useEffect(() => {
+    if (forcePlay && forcePlay > 0) {
+      setIsPlaying(true);
+    }
+  }, [forcePlay]);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -90,97 +100,95 @@ export default function MusicPlayer() {
   };
 
   return (
-    <div className="w-full bg-black border-2 border-glitch-magenta p-6 shadow-[6px_6px_0px_rgba(255,0,255,0.2)] relative overflow-hidden">
-      <div className="absolute top-0 right-0 p-2">
-        <Activity className="w-4 h-4 text-glitch-magenta/40 animate-pulse" />
-      </div>
+    <div className="w-full bg-black/40 border border-tron-blue/30 p-8 backdrop-blur-xl relative overflow-hidden group">
+      <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-tron-blue" />
+      <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-tron-blue" />
+      <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-tron-blue" />
+      <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-tron-blue" />
       
       <div className="flex flex-col gap-8">
         {/* Album Art & Info */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-8">
           <div className="relative">
-            <div className="w-20 h-20 border-2 border-glitch-cyan bg-zinc-900 overflow-hidden relative">
+            <div className="w-24 h-24 border border-tron-blue/50 bg-black overflow-hidden relative group-hover:border-tron-blue transition-colors">
               <img
                 src={currentTrack.cover}
                 alt={currentTrack.title}
-                className="w-full h-full object-cover grayscale contrast-150 opacity-60"
+                className="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity"
                 referrerPolicy="no-referrer"
               />
               {isPlaying && (
                 <motion.div 
-                  animate={{ top: ["0%", "100%", "0%"] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                  className="absolute left-0 w-full h-0.5 bg-glitch-cyan shadow-[0_0_10px_#00ffff] z-10"
+                  animate={{ opacity: [0.2, 0.5, 0.2] }}
+                  transition={{ duration: 1, repeat: Infinity }}
+                  className="absolute inset-0 bg-tron-blue/10"
                 />
               )}
             </div>
-            <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-glitch-magenta" />
+            <div className="absolute -top-1 -left-1 w-3 h-3 bg-tron-blue shadow-[0_0_10px_#00e5ff]" />
           </div>
 
           <div className="flex flex-col justify-center overflow-hidden">
             <motion.h3 
               key={currentTrack.title}
-              className="text-lg font-pixel text-glitch-cyan truncate uppercase tracking-tighter glitch-text"
-              data-text={currentTrack.title}
+              className="text-xl font-bold text-tron-blue truncate uppercase tracking-[0.2em] tron-text-glow"
             >
               {currentTrack.title}
             </motion.h3>
-            <p className="text-glitch-magenta/60 font-mono text-[10px] uppercase tracking-[0.2em] truncate mt-1">{currentTrack.artist}</p>
+            <div className="flex items-center gap-2 mt-2">
+              <Radio className="w-3 h-3 text-tron-blue/40" />
+              <p className="text-tron-blue/40 font-mono text-[10px] uppercase tracking-[0.3em] truncate">{currentTrack.artist}</p>
+            </div>
           </div>
         </div>
 
         {/* Progress Bar */}
-        <div className="flex flex-col gap-3">
-          <div className="h-4 w-full bg-zinc-900 border border-glitch-cyan/30 relative overflow-hidden">
+        <div className="flex flex-col gap-4">
+          <div className="h-2 w-full bg-tron-blue/5 border border-tron-blue/20 relative">
             <motion.div
-              className="h-full bg-glitch-cyan"
+              className="h-full bg-tron-blue shadow-[0_0_15px_#00e5ff]"
               style={{ width: `${progress}%` }}
             />
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <span className="text-[8px] font-mono text-white mix-blend-difference uppercase tracking-widest">
-                STREAMING_DATA... {Math.round(progress)}%
-              </span>
-            </div>
           </div>
-          <div className="flex justify-between text-[10px] font-mono text-glitch-cyan/40 uppercase tracking-widest">
-            <span>T_MINUS: {formatTime(audioRef.current?.currentTime || 0)}</span>
-            <span>TOTAL_LEN: {formatTime(duration || 0)}</span>
+          <div className="flex justify-between text-[10px] font-mono text-tron-blue/30 uppercase tracking-[0.3em]">
+            <span>ELAPSED: {formatTime(audioRef.current?.currentTime || 0)}</span>
+            <span>REMAINING: {formatTime(duration - (audioRef.current?.currentTime || 0))}</span>
           </div>
         </div>
 
         {/* Controls */}
-        <div className="flex items-center justify-between px-4">
-          <button onClick={prevTrack} className="text-glitch-cyan hover:text-glitch-magenta transition-colors">
-            <SkipBack className="w-5 h-5" />
+        <div className="flex items-center justify-center gap-12">
+          <button onClick={prevTrack} className="text-tron-blue/40 hover:text-tron-blue transition-all hover:scale-110 active:scale-90">
+            <SkipBack className="w-6 h-6" />
           </button>
           
           <button
             onClick={togglePlay}
-            className="w-16 h-10 bg-glitch-cyan text-black flex items-center justify-center border-2 border-black shadow-[4px_4px_0px_var(--color-glitch-magenta)] hover:bg-white transition-all active:translate-x-1 active:translate-y-1 active:shadow-none"
+            className="w-16 h-16 rounded-full border-2 border-tron-blue flex items-center justify-center text-tron-blue hover:bg-tron-blue hover:text-black transition-all shadow-[0_0_20px_rgba(0,229,255,0.2)] hover:shadow-[0_0_30px_rgba(0,229,255,0.4)]"
           >
-            {isPlaying ? <Pause className="w-5 h-5 fill-black" /> : <Play className="w-5 h-5 fill-black" />}
+            {isPlaying ? <Pause className="w-8 h-8 fill-current" /> : <Play className="w-8 h-8 fill-current ml-1" />}
           </button>
 
-          <button onClick={nextTrack} className="text-glitch-cyan hover:text-glitch-magenta transition-colors">
-            <SkipForward className="w-5 h-5" />
+          <button onClick={nextTrack} className="text-tron-blue/40 hover:text-tron-blue transition-all hover:scale-110 active:scale-90">
+            <SkipForward className="w-6 h-6" />
           </button>
         </div>
 
         {/* Visualizer Mock */}
-        <div className="flex items-end justify-center gap-1 h-10 border-t border-glitch-cyan/10 pt-4">
-          {[...Array(16)].map((_, i) => (
+        <div className="flex items-end justify-center gap-2 h-12 border-t border-tron-blue/10 pt-6">
+          {[...Array(12)].map((_, i) => (
             <motion.div
               key={i}
               animate={{
-                height: isPlaying ? [2, Math.random() * 20 + 2, 2] : 2,
-                backgroundColor: isPlaying ? (Math.random() > 0.8 ? "#ff00ff" : "#00ffff") : "#18181b"
+                height: isPlaying ? [4, Math.random() * 24 + 4, 4] : 4,
+                opacity: isPlaying ? [0.3, 0.8, 0.3] : 0.2
               }}
               transition={{
-                duration: 0.3 + Math.random() * 0.3,
+                duration: 0.4 + Math.random() * 0.4,
                 repeat: Infinity,
-                ease: "steps(4)",
+                ease: "easeInOut",
               }}
-              className="w-1.5 bg-zinc-900"
+              className="w-2 bg-tron-blue"
             />
           ))}
         </div>

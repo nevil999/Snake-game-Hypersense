@@ -1,50 +1,58 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Music, Gamepad2, Zap, Github, Twitter, Terminal, Cpu, Activity } from 'lucide-react';
+import { Music, Gamepad2, Zap, Github, Twitter, Terminal, Cpu, Activity, ShieldCheck } from 'lucide-react';
 import SnakeGame from './components/SnakeGame';
 import MusicPlayer from './components/MusicPlayer';
 
 export default function App() {
   const [gameScore, setGameScore] = useState(0);
+  const [musicSignal, setMusicSignal] = useState(0);
 
   return (
-    <div className="min-h-screen bg-black text-glitch-cyan flex flex-col selection:bg-glitch-magenta selection:text-black crt-flicker">
-      {/* Glitch Overlays */}
-      <div className="fixed inset-0 pointer-events-none z-[100]">
-        <div className="absolute inset-0 static-noise" />
-        <div className="scanline" />
+    <div className="min-h-screen bg-[#00050a] text-tron-blue flex flex-col selection:bg-tron-blue selection:text-black">
+      {/* Tron Grid Background */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <div className="absolute inset-0 grid-background opacity-20" />
+        <div className="absolute bottom-0 left-0 w-full h-1/2 perspective-grid">
+          <div className="absolute inset-0 grid-floor opacity-40" />
+        </div>
       </div>
 
       {/* Header */}
-      <header className="relative z-10 border-b-2 border-glitch-cyan/30 bg-black/80">
+      <header className="relative z-10 border-b border-tron-blue/20 bg-black/40 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-glitch-magenta flex items-center justify-center border-2 border-glitch-cyan shadow-[4px_4px_0px_var(--color-glitch-cyan)]">
-              <Cpu className="w-7 h-7 text-black" />
+          <div className="flex items-center gap-6">
+            <div className="relative">
+              <div className="absolute -inset-2 bg-tron-blue/20 blur-md rounded-full animate-pulse" />
+              <div className="w-14 h-14 bg-black border border-tron-blue flex items-center justify-center shadow-[0_0_15px_rgba(0,229,255,0.3)]">
+                <Cpu className="w-8 h-8 text-tron-blue" />
+              </div>
             </div>
             <div>
-              <h1 className="text-3xl font-black tracking-tighter uppercase glitch-text" data-text="SYSTEM_RHYTHM">
-                SYSTEM_RHYTHM
+              <h1 className="text-3xl font-black tracking-[0.4em] text-tron-blue tron-text-glow">
+                GRID_RUNNER
               </h1>
-              <div className="flex items-center gap-2 text-[10px] font-mono text-glitch-magenta uppercase tracking-[0.2em]">
-                <Activity className="w-3 h-3" />
-                <span>KERNEL_VERSION: 0.9.4-BETA</span>
+              <div className="flex items-center gap-3 text-[10px] font-mono text-tron-blue/40 uppercase tracking-[0.2em]">
+                <ShieldCheck className="w-3 h-3" />
+                <span>ENCOM_OS_v2.1.0</span>
               </div>
             </div>
           </div>
 
-          <nav className="hidden md:flex items-center gap-10 text-xs font-pixel uppercase tracking-widest text-glitch-cyan/60">
-            <a href="#" className="hover:text-glitch-magenta hover:line-through transition-all">/ARCADE</a>
-            <a href="#" className="hover:text-glitch-magenta hover:line-through transition-all">/DATA_STREAM</a>
-            <a href="#" className="hover:text-glitch-magenta hover:line-through transition-all">/LOGS</a>
+          <nav className="hidden md:flex items-center gap-12 text-xs font-bold uppercase tracking-[0.3em] text-tron-blue/60">
+            <a href="#" className="hover:text-tron-blue hover:tron-text-glow transition-all">/PROGRAMS</a>
+            <a href="#" className="hover:text-tron-blue hover:tron-text-glow transition-all">/IO_STREAM</a>
+            <a href="#" className="hover:text-tron-blue hover:tron-text-glow transition-all">/SECURITY</a>
           </nav>
 
           <div className="flex items-center gap-6">
             <div className="text-right hidden sm:block">
-              <p className="text-[10px] font-mono text-glitch-magenta uppercase">USER_AUTH</p>
-              <p className="text-xs font-mono text-glitch-cyan">NMALANA@CMU.EDU</p>
+              <p className="text-[10px] font-mono text-tron-blue/30 uppercase tracking-widest">USER_ID</p>
+              <p className="text-xs font-mono text-tron-blue">FLYNN_K</p>
             </div>
-            <Terminal className="w-6 h-6 text-glitch-magenta animate-pulse" />
+            <div className="w-10 h-10 rounded-full border border-tron-blue/30 flex items-center justify-center">
+              <Terminal className="w-5 h-5 text-tron-blue/60" />
+            </div>
           </div>
         </div>
       </header>
@@ -55,62 +63,68 @@ export default function App() {
         {/* Left Column: Music Player & Stats */}
         <div className="lg:col-span-4 flex flex-col gap-12 order-2 lg:order-1">
           <section className="flex flex-col gap-6">
-            <div className="flex items-center gap-3 text-glitch-magenta border-b border-glitch-magenta/30 pb-2">
+            <div className="flex items-center gap-3 text-tron-blue/60 border-l-2 border-tron-blue pl-4">
               <Music className="w-5 h-5" />
-              <span className="text-sm font-pixel uppercase tracking-tighter">AUDIO_PROCESSOR</span>
+              <span className="text-sm font-bold uppercase tracking-[0.2em]">SONIC_SYNTHESIZER</span>
             </div>
-            <MusicPlayer />
+            <MusicPlayer forcePlay={musicSignal} />
           </section>
 
-          <section className="bg-black border-2 border-glitch-cyan/50 p-8 relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-full h-1 bg-glitch-cyan/20 animate-pulse" />
-            <h3 className="text-xs font-pixel uppercase tracking-widest text-glitch-magenta mb-6">RUNTIME_METRICS</h3>
-            <div className="flex flex-col gap-6">
-              <div className="border-l-4 border-glitch-cyan pl-4 py-2 bg-glitch-cyan/5">
-                <span className="block text-[10px] text-glitch-cyan/60 uppercase font-mono mb-1">SCORE_BUFFER</span>
-                <span className="text-4xl font-mono font-black text-glitch-cyan tracking-tighter">{gameScore.toString().padStart(6, '0')}</span>
+          <section className="bg-black/60 border border-tron-blue/20 p-8 relative overflow-hidden backdrop-blur-md">
+            <div className="absolute top-0 right-0 w-24 h-24 bg-tron-blue/5 -rotate-45 translate-x-12 -translate-y-12" />
+            <h3 className="text-xs font-bold uppercase tracking-[0.3em] text-tron-blue/40 mb-8">GRID_METRICS</h3>
+            <div className="flex flex-col gap-8">
+              <div className="relative">
+                <span className="block text-[10px] text-tron-blue/30 uppercase font-mono mb-2 tracking-widest">CURRENT_YIELD</span>
+                <span className="text-5xl font-mono font-bold text-tron-blue tracking-tighter tron-text-glow">{gameScore.toString().padStart(6, '0')}</span>
+                <div className="absolute -left-4 top-0 bottom-0 w-1 bg-tron-blue shadow-[0_0_10px_#00e5ff]" />
               </div>
-              <div className="border-l-4 border-glitch-magenta pl-4 py-2 bg-glitch-magenta/5">
-                <span className="block text-[10px] text-glitch-magenta/60 uppercase font-mono mb-1">GLOBAL_RANKING</span>
-                <span className="text-4xl font-mono font-black text-glitch-magenta tracking-tighter">#000012</span>
+              <div className="relative">
+                <span className="block text-[10px] text-tron-orange/30 uppercase font-mono mb-2 tracking-widest">GRID_POSITION</span>
+                <span className="text-5xl font-mono font-bold text-tron-orange tracking-tighter">#000012</span>
+                <div className="absolute -left-4 top-0 bottom-0 w-1 bg-tron-orange shadow-[0_0_10px_#ff8c00]" />
               </div>
             </div>
-            <div className="mt-8 pt-6 border-t border-glitch-cyan/20">
-              <p className="text-[10px] font-mono text-glitch-cyan/40 leading-relaxed">
-                STATUS: OPTIMIZING_NEURAL_PATHWAYS...<br />
-                LATENCY: 14ms<br />
-                PACKET_LOSS: 0.00%
-              </p>
+            <div className="mt-10 pt-8 border-t border-tron-blue/10">
+              <div className="flex items-center gap-3 mb-4">
+                <Activity className="w-4 h-4 text-tron-blue/40" />
+                <span className="text-[10px] font-mono text-tron-blue/40 uppercase tracking-widest">SYSTEM_LOAD: 12.4%</span>
+              </div>
+              <div className="w-full h-1 bg-tron-blue/5 rounded-full overflow-hidden">
+                <motion.div 
+                  animate={{ x: ["-100%", "100%"] }}
+                  transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                  className="w-1/3 h-full bg-tron-blue/40" 
+                />
+              </div>
             </div>
           </section>
         </div>
 
         {/* Center Column: Snake Game */}
-        <div className="lg:col-span-8 flex flex-col gap-6 order-1 lg:order-2">
+        <div className="lg:col-span-8 flex flex-col gap-8 order-1 lg:order-2">
           <section className="flex flex-col gap-6">
-            <div className="flex items-center justify-between border-b-2 border-glitch-cyan/30 pb-4">
-              <div className="flex items-center gap-3 text-glitch-cyan">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4 text-tron-blue">
                 <Gamepad2 className="w-6 h-6" />
-                <span className="text-sm font-pixel uppercase tracking-tighter">NEURAL_INTERFACE_V1</span>
+                <span className="text-sm font-bold uppercase tracking-[0.3em]">LIGHT_CYCLE_SIMULATOR</span>
               </div>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-6">
                 <div className="flex flex-col items-end">
-                  <span className="text-[10px] font-mono text-glitch-green uppercase">UPLINK_STABLE</span>
-                  <div className="w-24 h-1 bg-zinc-900 rounded-full overflow-hidden">
-                    <motion.div 
-                      animate={{ width: ["20%", "90%", "40%", "100%", "70%"] }}
-                      transition={{ duration: 4, repeat: Infinity }}
-                      className="h-full bg-glitch-green shadow-[0_0_10px_#00ff00]" 
-                    />
+                  <span className="text-[10px] font-mono text-tron-blue/40 uppercase tracking-widest">GRID_STABILITY</span>
+                  <div className="flex gap-1 mt-1">
+                    {[...Array(5)].map((_, i) => (
+                      <div key={i} className={`w-3 h-1 ${i < 4 ? 'bg-tron-blue' : 'bg-tron-blue/20'}`} />
+                    ))}
                   </div>
                 </div>
               </div>
             </div>
-            <div className="relative">
-              <div className="absolute -inset-4 border border-glitch-magenta/20 pointer-events-none" />
-              <div className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-glitch-cyan" />
-              <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-glitch-cyan" />
-              <SnakeGame onScoreChange={setGameScore} />
+            <div className="relative group">
+              <div className="absolute -inset-4 border border-tron-blue/10 pointer-events-none group-hover:border-tron-blue/30 transition-colors" />
+              <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-tron-blue/40" />
+              <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-tron-blue/40" />
+              <SnakeGame onScoreChange={setGameScore} onGameStart={() => setMusicSignal(Date.now())} />
             </div>
           </section>
         </div>
@@ -118,20 +132,21 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t-2 border-glitch-magenta/30 py-10 bg-black">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-mono text-glitch-cyan/40 uppercase tracking-[0.3em]">
-              &copy; 2024 MACHINE_LOGIC_CORP // NO_RIGHTS_RESERVED
+      <footer className="relative z-10 border-t border-tron-blue/10 py-12 bg-black/60 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-10">
+          <div className="flex flex-col gap-3">
+            <p className="text-xs font-mono text-tron-blue/30 uppercase tracking-[0.4em]">
+              &copy; 1982 ENCOM_CORPORATION // MASTER_CONTROL_PROGRAM
             </p>
-            <p className="text-[10px] font-mono text-glitch-magenta/40 uppercase">
-              CONNECTION_ENCRYPTED_VIA_RSA_4096
-            </p>
+            <div className="flex items-center gap-4">
+              <div className="w-2 h-2 rounded-full bg-tron-blue animate-pulse" />
+              <span className="text-[10px] font-mono text-tron-blue/20 uppercase tracking-widest">SECURE_LINE_ESTABLISHED</span>
+            </div>
           </div>
-          <div className="flex gap-12 text-xs font-pixel uppercase tracking-widest text-glitch-cyan/60">
-            <a href="#" className="hover:text-glitch-magenta transition-colors">/PRIVACY</a>
-            <a href="#" className="hover:text-glitch-magenta transition-colors">/TERMS</a>
-            <a href="#" className="hover:text-glitch-magenta transition-colors">/SUPPORT</a>
+          <div className="flex gap-12 text-xs font-bold uppercase tracking-[0.3em] text-tron-blue/40">
+            <a href="#" className="hover:text-tron-blue transition-colors">/PROTOCOL</a>
+            <a href="#" className="hover:text-tron-blue transition-colors">/ARCHIVE</a>
+            <a href="#" className="hover:text-tron-blue transition-colors">/CONTACT</a>
           </div>
         </div>
       </footer>
